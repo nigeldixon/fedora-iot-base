@@ -17,13 +17,13 @@ The published image is `ghcr.io/nigeldixon/fedora-iot-base:latest`, built for
 ## What is in the image
 
 - Base: `quay.io/fedora/fedora-iot:45` (Fedora IoT bootc image)
-- Shared CLI tools: `neovim`, `tmux`
+- Shared CLI tools: `atuin`, `git`, `neovim`
 - `bootc-fetch-apply-updates.timer`, enabled with a 04:00 maintenance window
 - `system_files/` copied over the root filesystem at build time
 
 Fedora IoT already provides `bootc`, `rpm-ostree`, `dnf5`, `systemd`, `sshd`,
-and the usual base OS utilities. This repository only adds the tools that should
-be consistent across every appliance.
+`tmux`, and the usual base OS utilities. This repository only adds the tools
+that should be consistent across every appliance.
 
 `podman`, `skopeo`, and the container runtime are present because `bootc` and
 `rpm-ostree` hard-require them; they cannot be removed without breaking the
@@ -35,12 +35,18 @@ runs containers.
 
 | Package | Why it is in the base |
 | --- | --- |
+| `atuin` | Shell history available on every host |
+| `git` | Version control for daily work |
 | `neovim` | Editor available on every host |
-| `tmux` | Persistent terminal sessions for remote work |
 
-The list is deliberately small, reflects the owner's preferences, and will grow
-as common needs show up. Add packages to `build_files/build.sh`; put
-appliance-specific packages in the image that derives from this one.
+`tmux` is not listed because Fedora IoT already includes it. The list is
+deliberately small, reflects the owner's preferences, and will grow as common
+needs show up. Add packages to `build_files/build.sh`; put appliance-specific
+packages in the image that derives from this one. Tools that Fedora does not
+package (for example `starship` and `zellij`) are added separately when needed.
+
+Weak dependencies are disabled for this install to keep the image small. If a
+tool needs one of its recommended packages, add that package explicitly.
 
 ## Using this as a base
 

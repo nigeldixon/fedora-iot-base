@@ -6,9 +6,15 @@ set -euo pipefail
 ## Fedora IoT is a minimal image, so the shared tools every appliance needs are
 ## installed here. Keep this list small and broadly useful; appliance-specific
 ## packages belong in the image that derives from this one.
+##
+## tmux already ships in Fedora IoT, so it is not installed explicitly here.
+## Weak dependencies are skipped so optional editor/tooling packages (for
+## example nodejs docs pulled in by tree-sitter-cli) do not bloat the image.
 dnf5 -y --refresh install \
-    neovim \
-    tmux
+    --setopt=install_weak_deps=False \
+    atuin \
+    git \
+    neovim
 
 ### Clean up package manager state
 ## dnf writes into /var; those paths should only be populated at runtime, and
