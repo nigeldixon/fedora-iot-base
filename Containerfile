@@ -1,10 +1,14 @@
+# Global build argument, available to all FROM instructions below.
+# The base image is overridable so the same Containerfile works locally.
+ARG BASE_IMAGE=quay.io/fedora/fedora-iot:45
+
 # Allow build scripts to be referenced without being copied into the final image
 FROM scratch AS ctx
 COPY build_files /
 COPY system_files /system_files
 
 # Base Image
-FROM quay.io/fedora/fedora-iot:45
+FROM ${BASE_IMAGE}
 
 ### MODIFICATIONS
 ## The build script installs the shared toolset, enables the common services,

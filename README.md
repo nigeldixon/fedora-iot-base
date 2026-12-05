@@ -9,6 +9,11 @@ the first image built on top of it.
 The published image is `ghcr.io/nigeldixon/fedora-iot-base:latest`, built for
 `linux/arm64` by GitHub Actions.
 
+> **Opinionated build.** This image is assembled around the owner's own
+> preferred toolset and defaults. The package list reflects one person's
+> day-to-day preferences, not a generic Fedora IoT baseline, and will change
+> over time.
+
 ## What is in the image
 
 - Base: `quay.io/fedora/fedora-iot:45` (Fedora IoT bootc image)
@@ -33,9 +38,9 @@ runs containers.
 | `neovim` | Editor available on every host |
 | `tmux` | Persistent terminal sessions for remote work |
 
-The list is deliberately small and will grow as common needs show up. Add
-packages to `build_files/build.sh`; put appliance-specific packages in the
-image that derives from this one.
+The list is deliberately small, reflects the owner's preferences, and will grow
+as common needs show up. Add packages to `build_files/build.sh`; put
+appliance-specific packages in the image that derives from this one.
 
 ## Using this as a base
 
@@ -52,6 +57,11 @@ image; enable only the services the appliance adds.
 
 The image is currently built for `linux/arm64` only, so build derived images on
 an arm64 runner or with `podman build --arch arm64`.
+
+The base and its derived images each build on their own daily schedule. There is
+no cross-repository ordering, so a derived image can be a day or two behind the
+base after a Fedora or toolset change. That drift is accepted; the next daily
+run picks up the new base.
 
 ## Deploying
 
@@ -165,8 +175,9 @@ schedule at 12:30 UTC, and on pull requests (build-only). On `main` it pushes
 signs the pushed digest.
 
 The workflow uses `--pull=newer`, so scheduled builds pick up new Fedora IoT 45
-base images and refreshed package versions. Dependabot and Renovate keep the
-GitHub Actions pinned versions current.
+base images and refreshed package versions. Derived images build on their own
+schedules and may trail the base by a day or two. Dependabot and Renovate keep
+the GitHub Actions pinned versions current.
 
 ### Signing key rotation
 
