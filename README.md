@@ -13,13 +13,18 @@ The published image is `ghcr.io/nigeldixon/fedora-iot-base:latest`, built for
 
 - Base: `quay.io/fedora/fedora-iot:45` (Fedora IoT bootc image)
 - Shared CLI tools: `neovim`, `tmux`
-- `podman.socket`, enabled at boot
 - `bootc-fetch-apply-updates.timer`, enabled with a 04:00 maintenance window
 - `system_files/` copied over the root filesystem at build time
 
-Fedora IoT already provides `bootc`, `podman`, `rpm-ostree`, `dnf5`, `systemd`,
-`sshd`, and the usual base OS utilities. This repository only adds the tools
-that should be consistent across every appliance.
+Fedora IoT already provides `bootc`, `rpm-ostree`, `dnf5`, `systemd`, `sshd`,
+and the usual base OS utilities. This repository only adds the tools that should
+be consistent across every appliance.
+
+`podman`, `skopeo`, and the container runtime are present because `bootc` and
+`rpm-ostree` hard-require them; they cannot be removed without breaking the
+package set. Nothing in this base enables the podman socket or adds container
+tooling, and appliance images should not add any unless the appliance actually
+runs containers.
 
 ## Tools installed here
 

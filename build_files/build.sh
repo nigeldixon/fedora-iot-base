@@ -15,10 +15,11 @@ dnf5 -y --refresh install \
 ## leaving them behind makes `bootc container lint` complain.
 rm -rf /var/lib/dnf /var/lib/logrotate /run/dnf
 
-### Enable services
-## podman.socket lets the host use the container API without starting a daemon
-## on every boot. Add appliance services in the derived image instead.
-systemctl enable podman.socket
+### Container tooling
+## Fedora IoT includes podman, skopeo, and the container runtime because bootc
+## and rpm-ostree hard-require them. They stay installed, but nothing in this
+## base enables the podman socket or adds container tooling. Appliance images
+## should not add any either unless the appliance actually runs containers.
 
 ### Enable automatic OS updates
 ## bootc-fetch-apply-updates.timer runs `bootc upgrade --apply`, which stages a
